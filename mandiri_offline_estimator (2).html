@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandiri KPR - Estimator Appraisal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(180deg, #f0f4f8 0%, #e8ecf1 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,52,163,0.12);
+            border-top: 6px solid #ffc107;
+        }
+        .header {
+            background: linear-gradient(135deg, #0052A3 0%, #00389e 100%);
+            color: white;
+            padding: 40px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,193,7,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .content {
+            padding: 35px 25px;
+        }
+        .input-group {
+            margin-bottom: 24px;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0052A3;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .input-row.full {
+            grid-template-columns: 1fr;
+        }
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #e0e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fafbfc;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #333;
+        }
+        input[type="number"]::placeholder,
+        select::placeholder {
+            color: #aaa;
+        }
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #0052A3;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0,82,163,0.08);
+        }
+        .info-box {
+            background: #fffbf0;
+            border: 1px solid #ffe4b5;
+            border-left: 4px solid #ffc107;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 24px;
+            font-size: 12px;
+            color: #b8860b;
+            line-height: 1.5;
+            display: flex;
+            gap: 10px;
+        }
+        .info-box::before {
+            content: '⚠';
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        button {
+            flex: 1;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0052A3 0%, #003d7a 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,82,163,0.2);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 24px rgba(0,82,163,0.3);
+            transform: translateY(-2px);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0,82,163,0.2);
+        }
+        .btn-reset {
+            background: #f0f4f8;
+            color: #0052A3;
+            border: 1.5px solid #0052A3;
+            font-weight: 700;
+        }
+        .btn-reset:hover {
+            background: #e8ecf1;
+        }
+        .result-area {
+            display: none;
+            margin-top: 35px;
+            padding: 0;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .result-card {
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f5ff 100%);
+            border: 2px solid #0052A3;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #d4e4ff;
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+        }
+        .result-item:hover {
+            box-shadow: 0 4px 12px rgba(0,82,163,0.1);
+        }
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+        .result-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .result-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0052A3;
+            text-align: right;
+        }
+        .result-value.highlight {
+            font-size: 22px;
+            color: #fff;
+            background: linear-gradient(135deg, #0052A3 0%, #003d7a 100%);
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,82,163,0.2);
+        }
+        .note-footer {
+            background: #fffbf0;
+            border: 1px solid #ffe4b5;
+            border-left: 4px solid #ffc107;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 16px;
+            font-size: 11px;
+            color: #b8860b;
+            line-height: 1.6;
+            text-align: center;
+            font-style: italic;
+        }
+        .note-footer::before {
+            content: '⚠ ';
+            font-weight: 700;
+        }
+        .footer {
+            text-align: center;
+            padding: 24px 25px;
+            font-size: 11px;
+            color: #666;
+            background: linear-gradient(180deg, #fff 0%, #f8f9fb 100%);
+            border-top: 1px solid #e8ecf1;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .footer strong {
+            color: #0052A3;
+            display: block;
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>🏠 MANDIRI KPR</h1>
+                <p>Estimator Nilai Appraisal</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                Masukkan data dari dokumen PBB untuk estimasi limit kredit
+            </div>
+
+            <div class="input-group">
+                <label>Luas Tanah & NJOP (dari PBB)</label>
+                <div class="input-row">
+                    <input type="number" id="luas_tanah" placeholder="Luas (m²)" min="0">
+                    <input type="number" id="njop_tanah" placeholder="NJOP/m²" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Luas Bangunan (PBB)</label>
+                <input type="number" id="luas_bangunan_pbb" placeholder="Luas sesuai PBB" min="0" class="input-row full">
+            </div>
+
+            <div class="input-group">
+                <label>Luas Bangunan Riil (Jika Berbeda)</label>
+                <input type="number" id="luas_bangunan_riil" placeholder="Luas fisik terbaru (Opsional)" min="0" class="input-row full">
+            </div>
+
+            <div class="input-group">
+                <label>Wilayah & Kategori Lokasi</label>
+                <select id="wilayah">
+                    <option value="">-- Pilih Wilayah --</option>
+                    <optgroup label="Rantau Prapat">
+                        <option value="8.6">Cluster / Jalan Raya Utama</option>
+                        <option value="6.5">Pemukiman Umum</option>
+                    </optgroup>
+                    <optgroup label="Medan">
+                        <option value="1.8">Pusat Pasar / Inti Kota</option>
+                        <option value="2.3">Pulo Brayan / Sub-Urban</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="hitung()">Hitung Estimasi</button>
+                <button class="btn-reset" onclick="reset()">Reset</button>
+            </div>
+
+            <div id="result-section" class="result-area">
+                <div class="result-card">
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Estimasi Nilai Tanah</div>
+                        </div>
+                        <div class="result-value" id="nilai-tanah">Rp 0</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Estimasi Nilai Bangunan</div>
+                        </div>
+                        <div class="result-value" id="nilai-bangunan">Rp 0</div>
+                    </div>
+
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Total Estimasi Appraisal</div>
+                        </div>
+                        <div class="result-value" id="nilai-total">Rp 0</div>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Estimasi Range Limit KPR</div>
+                        </div>
+                        <div class="result-value highlight" id="limit-range">Rp 0 — Rp 0</div>
+                    </div>
+                </div>
+
+                <div class="note-footer">
+                    Estimasi ini tidak dapat digunakan sebagai nilai appraisal final.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Bank Mandiri - Mortgage & Auto Loan<br>
+            <strong>CONFIDENTIAL - INTERNAL USE ONLY</strong>
+        </div>
+    </div>
+
+    <script>
+        function formatRupiah(num) {
+            if (!num || isNaN(num)) return 'Rp 0';
+            const rounded = Math.round(num);
+            const str = rounded.toString();
+            let result = '';
+            let count = 0;
+            for (let i = str.length - 1; i >= 0; i--) {
+                if (count > 0 && count % 3 === 0) result = '.' + result;
+                result = str[i] + result;
+                count++;
+            }
+            return 'Rp ' + result;
+        }
+
+        function hitung() {
+            const luas_tanah = parseFloat(document.getElementById('luas_tanah').value) || 0;
+            const njop_tanah = parseFloat(document.getElementById('njop_tanah').value) || 0;
+            const luas_bangunan_pbb = parseFloat(document.getElementById('luas_bangunan_pbb').value) || 0;
+            const luas_bangunan_riil = parseFloat(document.getElementById('luas_bangunan_riil').value) || 0;
+            const wilayah = parseFloat(document.getElementById('wilayah').value) || 0;
+
+            if (!luas_tanah || !njop_tanah || !luas_bangunan_pbb || wilayah === 0) {
+                alert('Harap lengkapi semua data input utama');
+                return;
+            }
+
+            const luas_bangunan = luas_bangunan_riil > 0 ? luas_bangunan_riil : luas_bangunan_pbb;
+            const standart_bangunan = 3500000;
+
+            const nilai_tanah = luas_tanah * njop_tanah * wilayah;
+            const nilai_bangunan = luas_bangunan * standart_bangunan;
+            const total_pasar = nilai_tanah + nilai_bangunan;
+
+            const likuidasi_tanah = nilai_tanah * 0.75;
+            const likuidasi_bangunan = nilai_bangunan * 0.70;
+            const total_likuidasi = likuidasi_tanah + likuidasi_bangunan;
+
+            const min_limit = Math.round(total_likuidasi * 0.90);
+            const max_limit = Math.round(total_likuidasi * 1.10);
+
+            document.getElementById('nilai-tanah').textContent = formatRupiah(nilai_tanah);
+            document.getElementById('nilai-bangunan').textContent = formatRupiah(nilai_bangunan);
+            document.getElementById('nilai-total').textContent = formatRupiah(total_pasar);
+            document.getElementById('limit-range').textContent = formatRupiah(min_limit) + ' — ' + formatRupiah(max_limit);
+            document.getElementById('result-section').style.display = 'block';
+
+            window.scrollTo({ top: document.getElementById('result-section').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function reset() {
+            document.getElementById('luas_tanah').value = '';
+            document.getElementById('njop_tanah').value = '';
+            document.getElementById('luas_bangunan_pbb').value = '';
+            document.getElementById('luas_bangunan_riil').value = '';
+            document.getElementById('wilayah').value = '';
+            document.getElementById('result-section').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
